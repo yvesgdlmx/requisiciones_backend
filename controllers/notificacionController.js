@@ -77,6 +77,21 @@ export const marcarNotificacionLeida = async (req, res) => {
   }
 }
 
+export const eliminarTodasNotificaciones = async (req, res) => {
+  const usuarioId = req.usuario?.id;
+  if (usuarioId == null) {
+    return res.status(401).json({ msg: "No autorizado" });
+  }
+
+  try {
+    await Notificacion.destroy({ where: { usuarioId } });
+    return res.status(204).end();
+  } catch (error) {
+    console.error("Error al eliminar todas las notificaciones:", error);
+    return res.status(500).json({ msg: "Error al eliminar todas las notificaciones" });
+  }
+};
+
 export const eliminarNotificacion = async  (req, res) => {
   try {
     const usuario = req.usuario;
